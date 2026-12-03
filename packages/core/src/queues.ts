@@ -29,6 +29,7 @@ export const Q = {
   trends: "trends",
   contactSearch: "contact-search",
   roast: "roast",
+  rescoreCompany: "rescore-company",
   deadLetter: "dead-letter",
 } as const;
 export type QueueName = (typeof Q)[keyof typeof Q];
@@ -124,4 +125,8 @@ export type ContactSearch = z.infer<typeof ContactSearch>;
 // /roast (§8): the request row holds the domain and email and takes the teardown.
 export const Roast = z.object({ roastId: z.uuid() });
 export type Roast = z.infer<typeof Roast>;
+
+// After the operator deletes an expired job post (migration 0031).
+export const RescoreCompany = z.object({ companyId: z.uuid() });
+export type RescoreCompany = z.infer<typeof RescoreCompany>;
 export type CardLiComment = z.infer<typeof CardLiComment>;

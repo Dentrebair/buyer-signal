@@ -298,6 +298,8 @@ select:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Social digest post: platform logo top right, post address as its tooltip. */
 .ev-social .ev-head { padding-right: var(--space-xl); }
+.ev-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; font-size: var(--text-sm); color: var(--color-muted); }
+.ev-actions .error { flex-basis: 100%; }
 .ev-platform {
   position: absolute; top: var(--space-xs); right: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; color: var(--color-ink-2);

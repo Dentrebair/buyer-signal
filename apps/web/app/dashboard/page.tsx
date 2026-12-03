@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowSquareOut, ChartBar, EnvelopeSimple, Files, Fire, Flask, GlobeSimpleX, MagnifyingGlass, Robot, Sparkle, Warning, X } from "@phosphor-icons/react/ssr";
 import { PAIN_TYPES, PAIN_TYPE_LABEL, type ScoreBreakdown, type SourceFamily, type StructuredIntelligence, type VerticalSlug, boardColumn, matchSpans, sourceFamily } from "@bs/core";
 import { ActionBar } from "@/components/ActionBar.tsx";
+import { DeleteJobPost } from "@/components/DeleteJobPost.tsx";
 import { Drafts } from "@/components/Drafts.tsx";
 import { FamilyIcon } from "@/components/FamilyIcon.tsx";
 import { PostLink } from "@/components/PostLink.tsx";
@@ -478,6 +479,7 @@ function Dossier({ company: c, view, nextHref, selfHref }: { company: Company; v
                         <Proof text={rest.join("\n\n")} vertical={c.vertical} />
                       </details>
                     )}
+                    {ch.source_type === "job_post" && <DeleteJobPost id={ch.id} />}
                   </li>
                 );
               })}

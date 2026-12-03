@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { REJECT_REASONS, type Prior, type RejectReason } from "@/lib/labels.ts";
-import { type DraftLlm, Q } from "@bs/core";
+import { type DraftLlm, Q, type RescoreCompany } from "@bs/core";
 import { asOperator } from "@/lib/operator.ts";
 import { queue } from "@/lib/queue.ts";
 
@@ -55,4 +55,21 @@ export async function createDrafts(rawId: unknown, rawStrategy: unknown = null):
   await (await queue()).send(Q.draftLlm, { requestId } satisfies DraftLlm);
   revalidatePath("/dashboard");
   return { ok: true, message: "Writing the email: about 15 seconds." };
+}
+
+// An expired job post: deleted for good (migration 0031, job posts only), then the worker
+// recomputes the company's score without it. The company itself stays, even with nothing left.
+export async function deleteJobPost(rawId: unknown): Promise<{ ok: boolean; message: string }> {
+  const id = z.uuid().safeParse(rawId);
+  if (!id.success) return { ok: false, message: "Unknown job post." };
+  const row = await asOperator(
+    async (c) => (await c.query<{ company_id: string; remaining: number }>("select * from delete_job_post($1)", [id.data])).rows[0] ?? null,
+  );
+  if (!row) return { ok: false, message: "That job post is already gone." };
+  await (await queue()).send(Q.rescoreCompany, { companyId: row.company_id } satisfies RescoreCompany);
+  revalidatePath("/dashboard");
+  return {
+    ok: true,
+    message: row.remaining === 0 ? "Job post deleted. This company has no other signals: reject it if it is no longer a lead." : "Job post deleted. The score updates in a few seconds.",
+  };
 }

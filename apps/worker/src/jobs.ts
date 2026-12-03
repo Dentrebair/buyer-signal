@@ -16,3 +16,4 @@ export * from "./jobs/archive.ts";
 export * from "./jobs/drift.ts";
 export * from "./jobs/contacts.ts";
 export * from "./jobs/roast.ts";
+export * from "./jobs/rescore.ts";

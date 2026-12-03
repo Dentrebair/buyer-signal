@@ -417,6 +417,26 @@ solves LinkedIn search's missing market filter (§4.1d). Researched 2026-11-08 o
   Small Business Owners"), and the group's own location answers the market. Needs a list of
   groups first (a groups-search scraper, ≈ $0.003 a group, or picked by the operator).
 
+### 4.1f Repeat signals from the same company (agreed 2026-11-20; not built)
+
+Today a company's signals are counted once each: `seen_items` only stops the *same post* twice,
+and trends (§5.6) count a problem *across* companies. Nothing notices the same company hitting
+the same problem again, which is the strongest sign it is not solving it alone. Free: it uses
+data already fetched.
+
+- **What counts as a repeat, within 90 days:**
+  - a job post for the **same role** (normalised title) at the same company, under a new post id
+    (job boards repost with new ids, so these already arrive and pass dedup);
+  - a post or comment from the same company whose pain statement is within **cosine distance 0.5**
+    of one already on that company (the trends threshold).
+- **Where it runs:** when a challenge is saved for a company that already exists, count the matching
+  challenges from the last 90 days. Challenges are never purged, so the look-back is always there.
+  The 21-day freshness rule (§4.3) still decides what is *collected*; the 90 days only decide what a
+  new signal is compared against.
+- **What it shows:** the card says "3rd time in 90 days" with the dates of the earlier ones.
+- **Scoring (to decide):** a repeat is not a second source, so it does not earn the triangulation
+  bonus. Proposed: +5 per repeat, at most +10, and a repeat clears the "⚠ Single signal" flag.
+
 ### 4.1a Company posts (LinkedIn, Reddit)
 
 > **Retired 2026-11-08 for LinkedIn:** the Google digest below is replaced by LinkedIn post search

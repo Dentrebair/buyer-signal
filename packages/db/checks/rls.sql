@@ -93,6 +93,11 @@ select pg_temp.try('authenticated', 'operator request a roast directly', 'blocke
 select pg_temp.try('anon', 'anon read a roast result', 'blocked', 'select * from roast_result(gen_random_uuid())');
 select pg_temp.try('authenticated', 'operator read roast requests', 'allowed', 'select count(*) from roast_requests');
 select pg_temp.try('authenticated', 'operator change a roast', 'blocked', 'update roast_requests set status = ''done''');
+-- Expired job posts (0031): the operator deletes one through the function, never directly.
+select pg_temp.try('authenticated', 'operator delete a job post', 'allowed', 'select * from delete_job_post(gen_random_uuid())');
+select pg_temp.try('authenticated', 'operator delete challenges directly', 'blocked', 'delete from challenges');
+select pg_temp.try('anon', 'anon delete a job post', 'blocked', 'select * from delete_job_post(gen_random_uuid())');
+select pg_temp.try('bs_roast', 'roast visitor delete a job post', 'blocked', 'select * from delete_job_post(gen_random_uuid())');
 -- Trends (0027): read only for the operator, nothing for anon.
 select pg_temp.try('authenticated', 'operator read pain statements', 'allowed', 'select count(*) from pain_statements');
 select pg_temp.try('anon', 'anon read pain statements', 'blocked', 'select count(*) from pain_statements');
